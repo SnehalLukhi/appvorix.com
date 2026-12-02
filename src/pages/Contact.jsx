@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, MessageCircle, Zap } from 'lucide-react'
+import { Clock, Mail, MessageCircle, Zap } from 'lucide-react'
 import AnimatedSection from '../components/AnimatedSection'
 import Accordion from '../components/Accordion'
 import { DemoForm } from '../components/Form'
@@ -47,7 +47,6 @@ const Contact = () => (
         <div className="space-y-5">
           {[
             { Icon: Mail, tone: 'bg-tangerine-soft text-tangerine-deep', title: 'Email', body: <a href={`mailto:${CONTACT.email}`} className="break-all font-bold text-ink hover:text-tangerine-deep">{CONTACT.email}</a>, note: 'Send us an email anytime' },
-            { Icon: MapPin, tone: 'bg-teal-soft text-teal-deep', title: 'Address', body: <address className="not-italic font-bold text-ink">{CONTACT.address.map((l) => <span key={l} className="block">{l}</span>)}</address>, note: 'Visit our office' },
             { Icon: Clock, tone: 'bg-lime-soft text-lime-deep', title: 'Business Hours', body: <span className="font-bold text-ink">{CONTACT.hours.map((l) => <span key={l} className="block">{l}</span>)}</span>, note: "We're here to help" },
           ].map(({ Icon, tone, title, body, note }, i) => (
             <AnimatedSection key={title} delay={i * 0.08}>

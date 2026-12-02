@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Check, Clock, Heart, Mail, MapPin, Wallet, Download, Layers, BarChart3 } from 'lucide-react'
+import { ArrowRight, Check, Clock, Heart, Mail, Wallet, Download, Layers, BarChart3 } from 'lucide-react'
 import Logo from '../components/Logo'
 import { CONTACT, FOOTER_SERVICES } from '../data/services'
 import { track } from '../utils/tracking'
@@ -118,14 +118,6 @@ const Footer = () => {
               <li className="flex gap-3">
                 <Mail className="mt-0.5 h-5 w-5 shrink-0 text-lime" />
                 <a href={`mailto:${CONTACT.email}`} className="break-all hover:text-lime">{CONTACT.email}</a>
-              </li>
-              <li className="flex gap-3">
-                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-tangerine" />
-                <address className="not-italic leading-relaxed">
-                  {CONTACT.address.map((l) => (
-                    <span key={l} className="block">{l}</span>
-                  ))}
-                </address>
               </li>
               <li className="flex gap-3">
                 <Clock className="mt-0.5 h-5 w-5 shrink-0 text-forest-300" />
