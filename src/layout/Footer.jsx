@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check, Clock, Heart, Mail, MapPin, Wallet, Download, Layers, BarChart3 } from 'lucide-react'
-import logoLight from '../assets/logo1.svg'
+import Logo from '../components/Logo'
 import { CONTACT, FOOTER_SERVICES } from '../data/services'
 import { track } from '../utils/tracking'
 import { AppTile } from '../components/Illustrations'
@@ -80,7 +80,7 @@ const Footer = () => {
         <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
           <div>
             <Link to="/" aria-label="Appvorix home" className="inline-block">
-              <img src={logoLight} alt="Appvorix" className="h-10 w-auto" width="184" height="40" />
+              <Logo className="h-9 sm:h-10" />
             </Link>
             <p className="mt-5 max-w-sm leading-relaxed text-forest-100">
               Digital marketing and monetisation studio helping brands acquire customers, increase conversions, and grow revenue with data-driven campaigns.

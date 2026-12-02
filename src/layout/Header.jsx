@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
-import logo from '../assets/logo.svg'
-import logoLight from '../assets/logo1.svg'
+import Logo from '../components/Logo'
 import { NAV_SERVICES, TONES, getService } from '../data/services'
 
 const NAV = [
@@ -83,7 +82,7 @@ const Header = () => {
     <header className="sticky top-0 z-50 border-b border-forest/20 bg-sand" onMouseLeave={closeMenuSoon}>
       <div className="wrap grid h-16 grid-cols-[auto_1fr_auto] items-center gap-4 md:h-[4.5rem]">
         <Link to="/" className="flex shrink-0 items-center" aria-label="Appvorix home">
-          <img src={logo} alt="Appvorix" className="h-8 w-auto sm:h-9" width="184" height="40" />
+          <Logo onWhite className="h-8 sm:h-9" />
         </Link>
 
         <nav className="hidden items-center justify-center lg:flex" aria-label="Main" onMouseLeave={() => setHovered(null)}>
@@ -202,7 +201,7 @@ const Header = () => {
             className="icons-on-forest fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-forest lg:hidden"
           >
             <div className="wrap flex h-16 shrink-0 items-center justify-between">
-              <Link to="/" aria-label="Appvorix home"><img src={logoLight} alt="Appvorix" className="h-8 w-auto" width="184" height="40" /></Link>
+              <Link to="/" aria-label="Appvorix home"><Logo className="h-8" /></Link>
               <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close" className="grid h-11 w-11 place-items-center rounded-lg border border-lime text-lime">
                 <X className="h-6 w-6" />
               </button>
