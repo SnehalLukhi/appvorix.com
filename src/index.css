@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #172b35;
+    font-family: 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Familjen Grotesk', 'Onest', system-ui, sans-serif;
+    color: #112f38;
+    letter-spacing: -0.025em;
+  }
+  ::selection { background: #3b82a0; color: #ffffff; }
+  :focus-visible { outline: 3px solid #2f7491; outline-offset: 3px; border-radius: 8px; }
+  img, svg { max-width: 100%; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .section { @apply py-16 md:py-24; }
+
+  /* Buttons: rectangular, a fill that wipes up on hover, and an arrow in a small disc that nudges forward */
+  .btn {
+    --b-bg: #3b82a0; --b-fg: #ffffff; --b-hbg: #163b45; --b-hfg: #ffffff; --b-abg: #163b45; --b-afg: #ffffff; --b-bd: #163b45;
+    @apply relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-lg px-5 py-3 font-display text-base font-semibold leading-none no-underline select-none cursor-pointer;
+    isolation: isolate;
+    background: var(--b-bg);
+    color: var(--b-fg);
+    border: 1px solid var(--b-bd);
+    transition: color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--b-hbg);
+    transform: translateY(101%);
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .btn:hover { color: var(--b-hfg); }
+  .btn:hover::before { transform: translateY(0); }
+  .btn:active { transform: translateY(1px); }
+  .btn > svg:last-child:not(:first-child) {
+    box-sizing: content-box;
+    padding: 4px;
+    margin-right: -6px;
+    border-radius: 9999px;
+    background: var(--b-abg);
+    color: var(--b-afg);
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.3s ease, color 0.3s ease;
+  }
+  .btn:hover > svg:last-child:not(:first-child) { transform: translateX(3px); background: var(--b-hfg); color: var(--b-hbg); }
+  .btn-primary { }
+  .btn-ink { --b-bg: #163b45; --b-fg: #ffffff; --b-hbg: #3b82a0; --b-hfg: #ffffff; --b-abg: #3b82a0; --b-afg: #ffffff; --b-bd: #163b45; }
+  .btn-white { --b-bg: #ffffff; --b-fg: #112f38; --b-hbg: #163b45; --b-hfg: #ffffff; --b-abg: #163b45; --b-afg: #ffffff; --b-bd: rgba(22, 59, 69, 0.28); }
+  .btn-sm { @apply px-4 py-2.5 text-sm; }
+
+  .card { @apply rounded-4xl border border-forest/15 bg-white; }
+  /* Cards: 1px outline; on hover an offset forest "tab" appears behind them */
+  .pop-card {
+    @apply rounded-4xl border border-forest/15 bg-white;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .pop-card:hover { transform: translate(-3px, -3px); box-shadow: 5px 5px 0 0 #163b45; border-color: #163b45; }
+
+  .kicker {
+    @apply inline-flex items-center gap-2 rounded-md border border-forest/20 bg-white px-3 py-1.5 font-display text-xs font-semibold uppercase tracking-[0.14em] text-forest;
+  }
+  .kicker::before { content: ''; width: 7px; height: 7px; background: #2f7491; border-radius: 2px; flex: none; }
+  .kicker:has(svg)::before { display: none; }
+  .kicker svg { color: #2f7491; }
+
+  .marker {
+    background: linear-gradient(transparent 56%, #3b82a0 56%, #3b82a0 92%, transparent 92%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: 0 0.08em;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-ink-200 bg-white px-4 py-3 text-base text-ink placeholder:text-ink-300;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .input:hover { border-color: #9cc4d3; }
+  .input:focus { outline: none; border-color: #163b45; box-shadow: 3px 3px 0 0 #3b82a0; }
+  .input-error { border-color: #2a6a85 !important; box-shadow: 3px 3px 0 0 #eaf3f6 !important; }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-lg border border-forest/25 bg-white px-4 py-2 text-sm font-semibold text-ink-700 cursor-pointer;
+    transition: transform 0.2s ease, background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .chip:hover { border-color: #163b45; transform: translateY(-2px); }
+  .chip[aria-pressed='true'] { @apply border-forest bg-forest text-lime; }
+
+  /* Decorative app-icon tile patterns (pure CSS, no files) */
+  .icons-on-lime {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Crect x='8' y='8' width='44' height='44' rx='13' fill='none' stroke='%23163b45' stroke-opacity='.22' stroke-width='2'/%3E%3Ccircle cx='46' cy='14' r='4' fill='%23163b45' fill-opacity='.22'/%3E%3C/svg%3E");
+    background-size: 72px 72px;
+  }
+  .icons-on-forest {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Crect x='8' y='8' width='44' height='44' rx='13' fill='none' stroke='%238fc1d4' stroke-opacity='.16' stroke-width='2'/%3E%3Ccircle cx='46' cy='14' r='4' fill='%238fc1d4' fill-opacity='.2'/%3E%3C/svg%3E");
+    background-size: 72px 72px;
+  }
+  .grid-lines {
+    background-image: linear-gradient(to right, rgba(22, 59, 69, 0.07) 1px, transparent 1px);
+    background-size: 120px 100%;
+  }
+  .num-stroke { color: transparent; -webkit-text-stroke: 1.5px currentColor; }
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #eaf3f6; }
+::-webkit-scrollbar-thumb { background: #163b45; border-radius: 2px; border: 2px solid #eaf3f6; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .pop-card:hover, .chip:hover { transform: none; }
+}

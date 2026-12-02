@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 56" height="56" role="img" aria-label="Appvorix"><title>Appvorix</title>
+<g transform="translate(0 4)"><rect width="48" height="48" rx="13" fill="#163b45"/><path d="M12.5 34 L24 12.5 L35.5 34" fill="none" stroke="#3b82a0" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="31" r="3.5" fill="#2f7491"/><circle cx="41" cy="6" r="6.2" fill="#3b82a0"/><circle cx="41" cy="6" r="2" fill="#163b45"/></g>
+<g fill="none" stroke="#172b35" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="72" cy="28" r="9"/><path d="M81 19V37"/>
+  <path d="M91 19V50"/><circle cx="100" cy="28" r="9"/>
+  <path d="M119 19V50"/><circle cx="128" cy="28" r="9"/>
+  <path d="M147 19L156 37L165 19"/>
+  <circle cx="184" cy="28" r="9"/>
+  <path d="M203 19V37"/><path d="M203 28C203 22.5 207 19 213 19"/>
+  <path d="M223 19V37"/>
+  <path d="M233 19L249 37M249 19L233 37"/>
+</g>
+<circle cx="223" cy="8.5" r="4.2" fill="#2f7491"/>
+</svg>
