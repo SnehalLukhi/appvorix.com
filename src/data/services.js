@@ -101,7 +101,7 @@ export const SERVICE_CARDS = [
       'LTV-driven optimizations',
     ],
     price: 'Custom rev-share / fixed + performance',
-    image: U('photo-1553532435-93d532a45f54'),
+    image: U('photo-1590283603385-17ffb3a7f29f'),
   },
   {
     slug: 'social-media-marketing',
