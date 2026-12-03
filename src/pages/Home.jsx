@@ -78,10 +78,10 @@ const STEPS = [
 ]
 
 const ENGINE = [
-  { Icon: Target, title: 'Paid Media', text: 'ROAS-driven campaigns on Google, Meta and LinkedIn with continuous creative testing.', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=300&h=200&fit=crop' },
-  { Icon: Search, title: 'SEO Growth', text: 'Technical fixes, topical maps and content velocity to capture high-intent demand.', image: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=300&h=200&fit=crop' },
-  { Icon: MousePointer, title: 'CRO & Experimentation', text: 'A/B tests, funnel analysis and UX improvements for higher conversion rates.', image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=300&h=200&fit=crop' },
-  { Icon: DollarSign, title: 'Affiliate Monetisation', text: 'Partner sourcing, payout optimization and tracking to add incremental revenue.', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=300&h=200&fit=crop' },
+  { Icon: Target, title: 'Paid Media', text: 'ROAS-driven campaigns on Google, Meta and LinkedIn with continuous creative testing.', image: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=300&h=200&fit=crop' },
+  { Icon: Search, title: 'SEO Growth', text: 'Technical fixes, topical maps and content velocity to capture high-intent demand.', image: 'https://images.unsplash.com/photo-1553484771-371a605b060b?w=300&h=200&fit=crop' },
+  { Icon: MousePointer, title: 'CRO & Experimentation', text: 'A/B tests, funnel analysis and UX improvements for higher conversion rates.', image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=300&h=200&fit=crop' },
+  { Icon: DollarSign, title: 'Affiliate Monetisation', text: 'Partner sourcing, payout optimization and tracking to add incremental revenue.', image: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=300&h=200&fit=crop' },
 ]
 
 const fmt = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 0 })
@@ -334,7 +334,7 @@ const Home = () => {
           <AnimatedSection className="mb-10">
             <AdBanner
               title="Sponsored"
-              image="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&h=300&fit=crop"
+              image="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=1200&h=300&fit=crop"
               to="/offer"
               onClick={() => track('ad_click', { location: 'home_top_ad' })}
             />
